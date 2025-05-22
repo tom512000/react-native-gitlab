@@ -15,6 +15,18 @@ export default function ProjectDetails({ project }) {
       timeStyle: "short",
     });
 
+  const formatBytes = (bytes) => {
+    if (bytes == null) return "-";
+    const units = ["B", "KB", "MB", "GB", "TB"];
+    let value = bytes;
+    let i = 0;
+    while (value >= 1024 && i < units.length - 1) {
+      value /= 1024;
+      i++;
+    }
+    return `${value.toFixed(2)} ${units[i]}`;
+  };
+
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <Text style={styles.title}>{project.name_with_namespace}</Text>
@@ -22,15 +34,15 @@ export default function ProjectDetails({ project }) {
         <Text style={styles.description}>{project.description}</Text>
       ) : null}
 
-      <View style={styles.section}>
+      <View style={styles.sectionRow}>
         <Text style={styles.label}>Visibilité :</Text>
         <Text style={styles.value}>{project.visibility}</Text>
       </View>
-      <View style={styles.section}>
+      <View style={styles.sectionRow}>
         <Text style={styles.label}>Branche par défaut :</Text>
         <Text style={styles.value}>{project.default_branch}</Text>
       </View>
-      <View style={styles.section}>
+      <View style={styles.sectionRow}>
         <Text style={styles.label}>Dernière activité :</Text>
         <Text style={styles.value}>{formatDate(project.last_activity_at)}</Text>
       </View>
@@ -49,6 +61,40 @@ export default function ProjectDetails({ project }) {
           <Text style={styles.statLabel}>🐞 Issues</Text>
         </View>
       </View>
+
+      {project.statistics && (
+        <>
+          <Text style={styles.subHeader}>Statistiques détaillées</Text>
+          <View style={styles.sectionRow}>
+            <Text style={styles.label}>Commits :</Text>
+            <Text style={styles.value}>{project.statistics.commit_count}</Text>
+          </View>
+          <View style={styles.sectionRow}>
+            <Text style={styles.label}>Repo size :</Text>
+            <Text style={styles.value}>
+              {formatBytes(project.statistics.repository_size)}
+            </Text>
+          </View>
+          <View style={styles.sectionRow}>
+            <Text style={styles.label}>LFS :</Text>
+            <Text style={styles.value}>
+              {formatBytes(project.statistics.lfs_objects_size)}
+            </Text>
+          </View>
+          <View style={styles.sectionRow}>
+            <Text style={styles.label}>Artifacts :</Text>
+            <Text style={styles.value}>
+              {formatBytes(project.statistics.job_artifacts_size)}
+            </Text>
+          </View>
+          <View style={styles.sectionRow}>
+            <Text style={styles.label}>Total stockage :</Text>
+            <Text style={styles.value}>
+              {formatBytes(project.statistics.storage_size)}
+            </Text>
+          </View>
+        </>
+      )}
 
       <View style={styles.links}>
         <Button
@@ -83,7 +129,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
     color: "#555",
   },
-  section: {
+  sectionRow: {
     flexDirection: "row",
     marginBottom: 6,
   },
@@ -110,6 +156,12 @@ const styles = StyleSheet.create({
   statLabel: {
     fontSize: 12,
     color: "#666",
+  },
+  subHeader: {
+    fontSize: 18,
+    fontWeight: "600",
+    marginTop: 16,
+    marginBottom: 8,
   },
   links: {
     marginTop: 20,

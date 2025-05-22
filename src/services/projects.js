@@ -11,7 +11,7 @@ export async function getUser(token) {
 
 export async function getProjects(token, page = 1, perPage = 20) {
   const res = await fetch(
-    `${oauthConfig.api}projects?membership=true&page=${page}&per_page=${perPage}`,
+    `${oauthConfig.api}projects?membership=true&page=${page}&per_page=${perPage}&statistics=true`,
     {
       headers: {
         Authorization: `Bearer ${token}`,
