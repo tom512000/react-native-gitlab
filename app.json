@@ -5,7 +5,10 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "reactnativegitlab",
+    "scheme": "myapp",
+    "extra": {
+      "apiBase": "https://iut-info.univ-reims.fr/gitlab/api/v4"
+    },
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
